@@ -25,7 +25,7 @@ import { sectionStore } from "@/components/sketchbook/store";
  *     [data-waypoint] element in DOM order, and
  *  2. the avatar guide, one figure that accompanies the visitor.
  *
- * Scrolling stays native — this only *reads* the scroll position.
+ * Scrolling stays native: this only *reads* the scroll position.
  *
  * ONE RULE FOR EVERY SECTION (welcome, experience, projects, process, about, contact)
  *
@@ -43,7 +43,7 @@ import { sectionStore } from "@/components/sketchbook/store";
  *    events for QUIET_MS); if the visitor takes over mid-scroll, it simply
  *    ends when they stop.
  *
- * Where she stands — three modes:
+ * Where she stands, in three modes:
  *  - "travel" (wide screens): on the trail, with her feet at
  *    a focus line in the viewport, but only along the active section's own
  *    stretch of trail, so she walks with the reader inside a section and
@@ -66,14 +66,14 @@ import { sectionStore } from "@/components/sketchbook/store";
  */ /** One short, optional comment per section. Shown when she is clicked. */ const COMMENTS =
   {
     welcome:
-      "Hi, I'm Nehal — the pocket-sized edition. Scroll on and I'll walk with you.",
+      "Hi, I'm Nehal, the pocket-sized edition! Scroll down and I'll walk with you.",
     experience:
       "This is what I do now. The projects further down show how I got here.",
     projects:
-      "These come from my studies. Open “Behind the scenes” on a card for the details.",
+      "I made these while studying. Open “Behind the scenes” if you want the details.",
     process:
-      "This is how I like to begin: with the workflow, not the tool. Pick a step to read about it.",
-    about: "The longer story — work, study, and the sketching in between.",
+      "I always start with the workflow, not the tool. Pick a step to read more.",
+    about: "The longer story: what I studied, what I know and what I do for fun.",
     contact: "Postcards welcome. I'd love to hear from you.",
   };
 /** Sections in page order. */

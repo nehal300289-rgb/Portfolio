@@ -63,11 +63,12 @@ export default function PostcardFlip() {
         >
           <StampDoodle />
           <p className="sb-hand sb-card-hello" id="sb-card-back-title">
-            hello from Nehal —
+            hello from Nehal!
           </p>
           <p className="sb-card-text">
-            Away from work I sketch, paint and watch anime, and I once led my
-            college art club. That is why this portfolio looks the way it does.
+            When I’m not working, I’m usually sketching, painting or watching
+            anime. That’s why my portfolio looks more like a sketchbook than a
+            resume.
           </p>
           <p className="sb-card-text">Thank you for turning the pages.</p>
           <button
@@ -85,7 +86,7 @@ export default function PostcardFlip() {
     </div>
   );
 }
-/** TEMPORARY — painted picture side of the postcard. viewBox 400×260. */ function PostcardPicture() {
+/** TEMPORARY: painted picture side of the postcard. viewBox 400×260. */ function PostcardPicture() {
   const ink = "var(--sb-ink-soft)";
   const wobble = {
     filter: "url(#sb-wobble)",

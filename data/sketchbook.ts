@@ -43,7 +43,7 @@ export const navItems = [
   },
 ];
 export const projectsIntro =
-  "Selected projects from my studies in applied AI, product management, and statistics.";
+  "Four projects from my studies in applied AI, product management and statistics.";
 export type ProjectDetail = { label: string; body?: string; items?: string[] };
 
 export type Project = {
@@ -69,31 +69,31 @@ export const projects: Project[] = [
     id: "tagmatic",
     name: "Tagmatic",
     kind: "Integrated Artificial Intelligence capstone",
-    context: ["SAIT", "May – Aug 2026", "Team project with a capstone client"],
+    context: ["SAIT", "May to Aug 2026", "Team project with a capstone client"],
     featured: "Featured AI project",
     summary:
-      "An AI-powered system that improves how support tickets are created, structured, labelled and prepared for analysis.",
+      "Support tickets often arrive with half the story missing. Our team built an AI system that helps people write better ones, then labels them and gets them ready for analysis.",
     contribution:
-      "My main focus was the AI ticket assistant. It guides people through writing a better support ticket, using retrieval-augmented generation (RAG) over product knowledge and past tickets to ask the right follow-up questions.",
+      "I mostly worked on the AI ticket assistant. It talks you through writing a ticket and asks the right follow-up questions, using retrieval-augmented generation (RAG) to look things up in product knowledge and past tickets.",
     details: [
       {
         label: "Objective",
-        body: "Help people write clearer, more complete support tickets, so that product and engineering teams receive a structured handoff.",
+        body: "Help people write clear, complete support tickets, so product and engineering teams get what they need the first time.",
       },
       {
         label: "What I worked on",
         items: [
-          "Conversation flows that spot missing high-impact information and ask targeted follow-up questions.",
-          "Completeness and safety logic that prevents unnecessary or unsafe questions.",
-          "Product-knowledge RAG and retrieval of past tickets, to give context while a ticket is being written.",
-          "Turning conversations into standard ticket fields, such as the problem, current and expected behaviour, affected users and impact, with a confirmation step before handoff.",
-          "The Next.js front end, the FastAPI back end and the manual ticket submission workflow.",
-          "Automated tests for conversation safety, information extraction and the assistant’s behaviour.",
+          "Conversations that notice when something important is missing and ask about it.",
+          "Checks that stop the assistant from asking unnecessary or unsafe questions.",
+          "Looking up product knowledge and past tickets, so there is useful context while someone is writing.",
+          "Turning the chat into a proper ticket: the problem, what happens now, what should happen, who it affects and how much. The person confirms it before it goes anywhere.",
+          "Parts of the Next.js front end, the FastAPI back end and the form for submitting a ticket by hand.",
+          "Automated tests for safety, for pulling out the right details and for how the assistant behaves.",
         ],
       },
       {
         label: "The wider system",
-        body: "The team’s system also supported automated ticket labelling, theme discovery and product-requirement workflows further down the line.",
+        body: "The rest of the system labelled tickets automatically, found common themes and fed into writing product requirements.",
       },
     ],
     tools: [
@@ -113,11 +113,11 @@ export const projects: Project[] = [
     id: "coachgg",
     name: "CoachGG",
     kind: "Product Management capstone",
-    context: ["SAIT", "Apr – Aug 2025", "Team project"],
+    context: ["SAIT", "Apr to Aug 2025", "Team project"],
     summary:
-      "A market and product strategy capstone on the structural gaps in Canadian amateur esports, turned into a product and go-to-market strategy. It is a strategy proposal, not a launched business.",
+      "We looked at what’s missing in Canadian amateur esports and turned it into a product and go-to-market strategy. It’s a proposal, not a launched business.",
     contribution:
-      "I proposed the initial concept and focused on the project’s research and evidence. I gathered secondary data and drew insights from primary and secondary research to assess and support the idea. Our team then iterated on the concept together, with a more experienced teammate taking the project lead.",
+      "The original idea was mine, and I focused on the research behind it. I gathered existing data and used it with our own findings to test whether the idea held up. From there we shaped it as a team, with a more experienced teammate leading the project.",
     links: [
       {
         href: "https://coachgg-eight.vercel.app/",
@@ -127,27 +127,27 @@ export const projects: Project[] = [
     details: [
       {
         label: "Objective",
-        body: "Analyse the Canadian amateur esports ecosystem and translate the insights into a scalable product and go-to-market strategy.",
+        body: "Understand how amateur esports works in Canada, then turn that into a product that could grow and a plan to launch it.",
       },
       {
         label: "Team research",
         items: [
-          "The team combined secondary research, such as industry reports, with primary research, such as surveys and interviews, to understand user pain points, market dynamics and growth opportunities.",
-          "Core issues identified: tool fragmentation, burnout and low retention among amateur players.",
-          "Market sizing (TAM, SAM, SOM) and ecosystem analysis for esports SaaS opportunities.",
+          "We read industry reports, ran surveys and interviewed people to learn what frustrates players and where the market is heading.",
+          "Three problems kept coming up: too many separate tools, burnout, and players dropping out.",
+          "We sized the market (TAM, SAM, SOM) and mapped where esports software could fit.",
         ],
       },
       {
         label: "Frameworks",
-        body: "5 Whys, Jobs To Be Done and opportunity scoring were used to define the problem statements and prioritise solutions.",
+        body: "We used 5 Whys, Jobs To Be Done and opportunity scoring to pin down the problems and decide what to solve first.",
       },
       {
         label: "Team deliverables",
         items: [
-          "A product vision and roadmap (MVP → MMP → MLP) aligned to user needs and a monetisation strategy.",
-          "A clickable prototype, designed and tested, with the qualitative and quantitative feedback analysed.",
-          "An evaluation of AI-enabled coaching as a scalable, human-centred solution.",
-          "A business model, pricing strategy and go-to-market plan with proposed success metrics — targets, not achieved results.",
+          "A product vision and a roadmap in three stages (MVP, MMP, MLP), tied to what users need and how the product would make money.",
+          "A clickable prototype that we tested with people, then learned from both their comments and the numbers.",
+          "A look at whether AI coaching could help more players while keeping people at the centre.",
+          "A business model, pricing and a launch plan with success measures. These are targets, not results.",
         ],
       },
     ],
@@ -168,11 +168,11 @@ export const projects: Project[] = [
     id: "netsievex",
     name: "NetSieveX.io",
     kind: "Predictive Analysis course project",
-    context: ["Integrated Artificial Intelligence", "SAIT", "Feb – Apr 2026"],
+    context: ["Integrated Artificial Intelligence", "SAIT", "Feb to Apr 2026"],
     summary:
-      "A cybersecurity platform that uses machine learning to detect network intrusions in IoT environments, built on the public RT-IoT2022 dataset (UCI).",
+      "A cybersecurity project that uses machine learning to spot attacks on networks of smart devices (IoT). It’s built on RT-IoT2022, a public dataset from UCI.",
     contribution:
-      "On a cross-functional team of three, I contributed across the ML pipeline, the front end, the back-end API and testing.",
+      "There were three of us, and I worked a bit everywhere: the machine learning pipeline, the front end, the back-end API and testing.",
     facts: [
       {
         value: "99.37%",
@@ -197,34 +197,34 @@ export const projects: Project[] = [
     details: [
       {
         label: "Objective",
-        body: "Classify IoT network traffic into four groups — normal traffic, NMAP reconnaissance scans, ARP poisoning and SYN-flood denial of service — so that intrusions can be detected.",
+        body: "Sort network traffic into four groups so attacks can be caught: normal traffic, NMAP scans, ARP poisoning and SYN-flood attacks.",
       },
       {
         label: "Data",
         items: [
-          "The original RT-IoT2022 dataset has 123,117 rows and 85 columns.",
-          "After removing duplicates, downsampling the SYN-flood class to 10,000 rows, grouping related traffic types and dropping two minority classes, 37,264 records remained.",
-          "Feature selection (variance threshold, correlation filtering and mutual information) narrowed the inputs to 17 features.",
+          "The original dataset has 123,117 rows and 85 columns.",
+          "We removed duplicates, cut the SYN-flood class down to 10,000 rows, grouped similar traffic and dropped two very small classes. That left 37,264 records.",
+          "We narrowed the inputs to 17 features using a variance threshold, correlation filtering and mutual information.",
         ],
       },
       {
         label: "What was built",
         items: [
-          "Five classifiers — Random Forest, Decision Tree, KNN, SVM and Logistic Regression — trained as scikit-learn pipelines.",
-          "A web application with a back-end API and a real-time traffic classification interface.",
+          "Five models, all trained as scikit-learn pipelines: Random Forest, Decision Tree, KNN, SVM and Logistic Regression.",
+          "A web app with a back-end API that classifies traffic in real time.",
         ],
       },
       {
         label: "Evaluation",
         items: [
-          "A stratified 80/20 split: 29,811 records for training and 7,453 held out for testing.",
-          "On the held-out test set, Random Forest reached 99.37% accuracy and 0.9999 ROC-AUC (one-vs-rest, macro-averaged), and every SYN-flood flow in the test set was detected.",
-          "Tuning with GridSearchCV (5-fold cross-validation) moved Random Forest only slightly, to 99.40%, so the default settings were already close to optimal.",
+          "We trained on 29,811 records and kept 7,453 aside for testing (a stratified 80/20 split).",
+          "Random Forest did best on the test data, with 99.37% accuracy and 0.9999 ROC-AUC (one-vs-rest, macro-averaged). It caught every SYN-flood attack in the test set.",
+          "Tuning it with GridSearchCV (5-fold cross-validation) only moved it to 99.40%, so the default settings were already close to the best we could get.",
         ],
       },
       {
         label: "Why SHAP",
-        body: "A classifier that only says “threat” asks to be taken on trust. SHAP explainability was integrated to surface the feature-level reasoning behind each classification — the kind of visibility a security analyst would need before relying on it.",
+        body: "If a model only says “threat”, you have to take its word for it. We added SHAP so you can see what led to each result, which a security analyst would want to know before relying on it.",
       },
     ],
     tools: [
@@ -247,24 +247,24 @@ export const projects: Project[] = [
     id: "carbon",
     name: "Carbon emissions at traffic signals",
     kind: "B.Com Statistics graduation project",
-    context: ["H. L. College of Commerce", "Jan – Apr 2024"],
+    context: ["H. L. College of Commerce", "Jan to Apr 2024"],
     summary:
-      "A statistical study of the relationship between vehicle idling at traffic signals and carbon emissions, based on 850+ surveyed respondents at high-traffic intersections.",
+      "Do vehicles idling at traffic lights make a real difference to carbon emissions? We surveyed more than 850 people at busy intersections to find out.",
     details: [
       {
         label: "Method",
         items: [
-          "A survey instrument covering signal wait times, engine on/off behaviour, vehicle type, fuel type and travel distance.",
-          "T-tests, chi-square, ANOVA and regression to test the relationships between variables.",
+          "A survey about wait times, whether drivers switch off their engines, vehicle type, fuel type and distance travelled.",
+          "T-tests, chi-square, ANOVA and regression to see how it all connects.",
         ],
       },
       {
         label: "Findings",
         items: [
-          "57% of drivers switch off their engines at signals.",
-          "Two-wheelers made up 83% of traffic, and 92% were petrol-fuelled.",
-          "Vehicle type was the strongest predictor of emission patterns.",
-          "No significant difference in travel distance by gender.",
+          "57% of drivers switch off their engines at the lights.",
+          "Two-wheelers made up 83% of traffic, and 92% ran on petrol.",
+          "The type of vehicle was the strongest predictor of emissions.",
+          "Men and women travelled similar distances, with no significant difference.",
         ],
       },
     ],
@@ -277,36 +277,36 @@ export const processSteps = [
   {
     title: "Understand the workflow",
     sketch: "Understand the workflow",
-    body: "I start with how the work actually gets done today: who does what, in what order, and where it slows down.",
+    body: "I start with how the work really happens today: who does what, in what order, and where it slows down.",
   },
   {
     title: "Identify the actual problem",
     sketch: "Find the friction",
-    body: "The first problem described is often a symptom, so I keep asking why until the real one is clear enough to write down.",
+    body: "The first problem people mention is often just a symptom, so I keep asking why until I can write the real one down.",
   },
   {
     title: "Explore options",
     sketch: "Explore a solution",
-    body: "I sketch more than one way to solve it, including the plain ones that need no new technology at all.",
+    body: "I sketch a few ways to solve it, including the simple ones that don’t need any new technology.",
   },
   {
     title: "Decide where AI helps",
     sketch: "Decide whether AI helps",
-    body: "AI earns its place when it removes a real step or supports a real decision. My statistics and applied-AI background helps me judge feasibility early.",
+    body: "AI has to earn its place by removing a real step or helping with a real decision. My background in statistics and applied AI helps me tell early on what’s doable.",
   },
   {
     title: "Evaluate the solution",
     sketch: "Evaluate",
-    body: "I agree what “better” means before building, then check the result against it.",
+    body: "Before we build, I agree with everyone on what “better” means. Afterwards, I check whether we got there.",
   },
 ];
 export const experience = {
   role: "Forward Deployed Product Manager",
-  meta: ["Thrive Creative Inc.", "Sep 2026 – Present", "Calgary, Alberta"],
+  meta: ["Thrive Creative Inc.", "Sep 2026 to present", "Calgary, Alberta"],
   // NDA: role summary only. Do not add clients, projects or metrics here.
   body: [
-    "Thrive Creative is a digital consultancy. In a forward-deployed model, I work directly alongside clients to translate business problems into clear product requirements, user stories and acceptance criteria, then partner with engineering through delivery.",
-    "My background in statistics and applied AI informs how I scope technical work and assess feasibility early.",
+    "Thrive Creative is a digital consultancy. “Forward deployed” means I work right alongside clients. I turn their business problems into clear product requirements, user stories and acceptance criteria, then work with engineers until it’s delivered.",
+    "My background in statistics and applied AI helps me scope technical work and spot early on what’s doable.",
   ],
 };
 export const education = [
@@ -417,7 +417,7 @@ export const skills = [
 export const volunteering = [
   {
     title: "Volunteer, SAITSA",
-    meta: "Jul 2025 – Aug 2026",
+    meta: "Jul 2025 to Aug 2026",
   },
   {
     title: "Event Volunteer, YYC Data Society",
@@ -425,11 +425,11 @@ export const volunteering = [
   },
   {
     title: "Art Club Head, H. L. College of Commerce",
-    meta: "Jun 2023 – Apr 2024",
+    meta: "Jun 2023 to Apr 2024",
   },
   {
     title: "Art Club Member, H. L. College of Commerce",
-    meta: "Aug 2021 – May 2023",
+    meta: "Aug 2021 to May 2023",
   },
 ];
 export const languages = ["English", "Gujarati", "Hindi"];

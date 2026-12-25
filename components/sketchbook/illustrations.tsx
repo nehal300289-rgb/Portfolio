@@ -1,5 +1,5 @@
 /**
- * TEMPORARY ARTWORK — hand-coded SVG placeholders.
+ * TEMPORARY ARTWORK: hand-coded SVG placeholders.
  *
  * Every illustration in this file is a stand-in drawn in code so the layout,
  * palette and mood can be judged. Each one is a self-contained component, so

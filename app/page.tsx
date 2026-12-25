@@ -23,6 +23,7 @@ import {
   SkySketch,
   WelcomeScene,
 } from "@/components/sketchbook/illustrations";
+import FoldBack from "@/components/sketchbook/FoldBack";
 import IdeaSketch from "@/components/sketchbook/IdeaSketch";
 import PostcardFlip from "@/components/sketchbook/PostcardFlip";
 import SketchbookStage from "@/components/sketchbook/SketchbookStage";
@@ -107,8 +108,10 @@ function Section({
 }
 
 function BehindTheScenes({
+  project,
   details,
 }: {
+  project: string;
   details: NonNullable<Project["details"]>;
 }) {
   return (
@@ -141,6 +144,7 @@ function BehindTheScenes({
             </div>
           ))}
         </dl>
+        <FoldBack project={project} />
       </div>
     </details>
   );
@@ -215,7 +219,9 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </ul>
         )}
-        {project.details && <BehindTheScenes details={project.details} />}
+        {project.details && (
+          <BehindTheScenes project={project.name} details={project.details} />
+        )}
       </article>
     </li>
   );
@@ -248,7 +254,7 @@ export default function PortfolioPage() {
           <a
             href="#welcome"
             className="sb-nav-logo"
-            aria-label="Nehal Gadhavi — back to top"
+            aria-label="Nehal Gadhavi, back to top"
           >
             Nehal <span>Gadhavi</span>
           </a>
@@ -273,11 +279,11 @@ export default function PortfolioPage() {
               </h1>
               <p className="sb-lede">
                 I’m a Forward Deployed Product Manager at Thrive Creative in
-                Calgary, working alongside clients to turn business problems
-                into clear product requirements. I hold postgraduate
-                certificates in Product Management and Integrated Artificial
-                Intelligence from SAIT, and a Bachelor of Commerce in
-                Statistics.
+                Calgary, where I work with clients to turn business problems
+                into clear product requirements. I have a Bachelor of
+                Commerce in Statistics, plus postgraduate certificates in
+                Product Management and Integrated Artificial Intelligence from
+                SAIT.
               </p>
               <div className="sb-cta">
                 <a className="sb-btn sb-btn-primary" href="#projects">
@@ -389,7 +395,7 @@ export default function PortfolioPage() {
             id="process"
             label="Process"
             title="Ideas & process"
-            lede="How I like to approach a product problem. It is a way of working rather than a checklist — not every project needs every step."
+            lede="This is how I like to work through a product problem. It’s not a strict checklist, and not every project needs every step."
           >
             <IdeaSketch />
           </Section>
@@ -398,7 +404,7 @@ export default function PortfolioPage() {
             id="about"
             label="About"
             title="My journey"
-            lede="I work in product management where AI, data and customer needs meet. Away from the desk I sketch, paint and watch anime, and I led my college art club — which is how a portfolio ends up looking like a sketchbook."
+            lede="I work in product management, where AI, data and what customers need all meet. Away from my desk I sketch, paint and watch anime. I also led my college art club, which might explain why my portfolio looks like a sketchbook."
           >
             <nav className="sb-onpage" aria-label="On this page">
               <p className="sb-onpage-label">On this page</p>
@@ -486,15 +492,15 @@ export default function PortfolioPage() {
             id="contact"
             label="Contact"
             title="Postcard corner"
-            lede="Thanks for wandering through. If something here sparked an idea or a question, send a note — I’d love to hear from you."
+            lede="Thanks for wandering through. If something here gave you an idea or a question, send me a note. I’d love to hear from you."
           >
             <div className="sb-contact">
               <PostcardFlip />
               <div className="sb-direct sb-paper">
-                <p className="sb-hand">say hello —</p>
+                <p className="sb-hand">say hello!</p>
                 <p>
-                  LinkedIn is the best place to say hello—whether you have a
-                  product question, an AI idea, or just want to connect.
+                  LinkedIn is the best place to reach me, whether you have a
+                  product question, an AI idea or just want to connect.
                 </p>
                 <ul className="sb-direct-links">
                   <li>

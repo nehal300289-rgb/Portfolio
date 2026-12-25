@@ -2231,6 +2231,15 @@
   margin-top: 28px;
 }
 
+.sb-foldback {
+  margin-top: 20px;
+}
+
+/* Folded from the end of the page: close at once, so nothing slides about. */
+.sb-behind[data-instant]::details-content {
+  transition: none;
+}
+
 /* ── Moving scenery ───────────────────────────────────────────── */
 
 .sb-motion-toggle {
