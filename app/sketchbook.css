@@ -1926,6 +1926,7 @@
   border-top: 1.5px dashed var(--sb-line);
   color: var(--sb-ink-soft);
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
   padding-block: 24px 40px;

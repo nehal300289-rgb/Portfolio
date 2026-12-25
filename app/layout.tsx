@@ -1,44 +1,58 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Caveat, DM_Sans, Fraunces } from "next/font/google";
+import "./base.css";
+import "./sketchbook.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Fraunces({
+  variable: "--font-sb-display",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const body = DM_Sans({
+  variable: "--font-sb-body",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const hand = Caveat({
+  variable: "--font-sb-hand",
   subsets: ["latin"],
 });
+
+const title = "Nehal Gadhavi | Product, AI & Data";
+const description =
+  "Forward Deployed Product Manager in Calgary, bringing creative product thinking and practical AI together to solve everyday workflow problems.";
 
 export const metadata: Metadata = {
-  title: "Nehal Gadhavi | AI & Data Portfolio",
-  description:
-    "Personal portfolio of Nehal Gadhavi, showcasing projects in artificial intelligence, machine learning, data analytics, product strategy, and full-stack AI applications.",
-  keywords: [
-    "Nehal Gadhavi",
-    "AI Portfolio",
-    "Data Analyst Portfolio",
-    "Machine Learning",
-    "Artificial Intelligence",
-    "Next.js Portfolio",
-    "SAIT",
-  ],
+  // Makes the share picture's address complete, as LinkedIn needs it.
+  metadataBase: new URL("https://portfolio-nehal4.vercel.app"),
+  title,
+  description,
   authors: [{ name: "Nehal Gadhavi" }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Nehal Gadhavi",
+    locale: "en_CA",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body>
+        <div
+          className={`sb-root ${display.variable} ${body.variable} ${hand.variable}`}
+        >
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

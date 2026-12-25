@@ -1,6 +1,6 @@
 # Personal Portfolio Website
 
-This is my personal portfolio website built with Next.js, React, TypeScript, and Tailwind CSS.
+This is my personal portfolio website built with Next.js, React and TypeScript.
 
 The portfolio showcases my background, technical skills, education, certifications, and projects in Artificial Intelligence, Machine Learning, Data Analytics, Product Strategy, and full-stack AI applications.
 
@@ -13,42 +13,32 @@ https://portfolio-nehal4.vercel.app/
 - Next.js
 - React
 - TypeScript
-- Tailwind CSS
 - Vercel
 
 ## Features
 
-- Responsive portfolio layout
-- Animated particle background
-- Interactive milestone mascot
-- Data-driven sections for skills, education, projects, certifications, languages, and contact links
-- Clean component-based structure
-- SEO-friendly metadata
+- An illustrated, single-page sketchbook with an avatar that breathes, blinks, waves and walks beside the page as you scroll
+- Moving scenery, with a pause button and support for reduced-motion settings
+- Data-driven sections for experience, projects, process, education, skills and certifications
+- Responsive layout and keyboard-friendly controls
+- Search and social-sharing details
 
 ## Project Structure
 
 ```text
 app/
-  page.tsx
-  layout.tsx
-  globals.css
+  layout.tsx          fonts, page title and sharing details
+  page.tsx            the page
+  base.css, sketchbook.css
 
-components/
-  About.tsx
-  BackgroundCanvas.tsx
-  Certifications.tsx
-  Contact.tsx
-  Education.tsx
-  Footer.tsx
-  Hero.tsx
-  Languages.tsx
-  Mascot.tsx
-  Navbar.tsx
-  Projects.tsx
-  Skills.tsx
+components/sketchbook/
+  LivingAvatar.tsx    animates the avatar artwork
+  rigs.ts             where the moving parts are in each drawing
+  SketchbookStage.tsx the trail and where the avatar stands
+  illustrations.tsx   scenery drawings
 
 data/
-  portfolio.ts
+  sketchbook.ts       all of the text content
 ```
 
 ## Running Locally
@@ -62,7 +52,7 @@ git clone https://github.com/nehal300289-rgb/Portfolio.git
 Go into the project folder:
 
 ```bash
-cd Portfolio.git
+cd Portfolio
 ```
 
 Install dependencies:
