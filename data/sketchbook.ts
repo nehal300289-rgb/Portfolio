@@ -2,8 +2,10 @@
  * Content for the sketchbook site.
  *
  * Source of truth: PROFILE.md (Nov 2026, updated with Nehal's 17 Nov 2026
- * corrections to Tagmatic and CoachGG) plus her written corrections.
- * Nothing here should go beyond those two sources. In particular:
+ * corrections to Tagmatic and CoachGG) plus her written corrections, and
+ * her public LinkedIn profile as read on 25 Dec 2026 (Tagmatic, skills,
+ * volunteering dates, languages, GPA).
+ * Nothing here should go beyond those sources. In particular:
  *  - the Thrive Creative role is under NDA: role summary only, no client
  *    work, metrics or case study;
  *  - every project is academic or capstone work and is labelled that way;
@@ -15,7 +17,7 @@
 
 export const links = {
   email: "nehal982003@gmail.com",
-  linkedin: "https://www.linkedin.com/in/nehal-gadhavi-a03ba12a6/",
+  linkedin: "https://www.linkedin.com/in/nehal-gadhavi/",
   github: "https://github.com/nehal300289-rgb",
 };
 export const navItems = [
@@ -67,12 +69,44 @@ export const projects: Project[] = [
     id: "tagmatic",
     name: "Tagmatic",
     kind: "Integrated Artificial Intelligence capstone",
-    context: ["SAIT", "2026", "Team project with a capstone client"],
+    context: ["SAIT", "May – Aug 2026", "Team project with a capstone client"],
     featured: "Featured AI project",
     summary:
-      "For my Integrated Artificial Intelligence capstone, I developed a company-specific RAG chatbot grounded in the client’s data and documents.",
+      "An AI-powered system that improves how support tickets are created, structured, labelled and prepared for analysis.",
     contribution:
-      "I built a retrieval-augmented generation (RAG) chatbot tailored to the capstone client’s organisation, using client-provided data and documents to ground its responses in relevant company information.",
+      "My main focus was the AI ticket assistant. It guides people through writing a better support ticket, using retrieval-augmented generation (RAG) over product knowledge and past tickets to ask the right follow-up questions.",
+    details: [
+      {
+        label: "Objective",
+        body: "Help people write clearer, more complete support tickets, so that product and engineering teams receive a structured handoff.",
+      },
+      {
+        label: "What I worked on",
+        items: [
+          "Conversation flows that spot missing high-impact information and ask targeted follow-up questions.",
+          "Completeness and safety logic that prevents unnecessary or unsafe questions.",
+          "Product-knowledge RAG and retrieval of past tickets, to give context while a ticket is being written.",
+          "Turning conversations into standard ticket fields, such as the problem, current and expected behaviour, affected users and impact, with a confirmation step before handoff.",
+          "The Next.js front end, the FastAPI back end and the manual ticket submission workflow.",
+          "Automated tests for conversation safety, information extraction and the assistant’s behaviour.",
+        ],
+      },
+      {
+        label: "The wider system",
+        body: "The team’s system also supported automated ticket labelling, theme discovery and product-requirement workflows further down the line.",
+      },
+    ],
+    tools: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "TypeScript",
+      "RAG",
+      "LLMs",
+      "Azure",
+      "GitHub",
+    ],
+    toolsLabel: "Stack",
     surface: "glass",
   },
   {
@@ -112,6 +146,7 @@ export const projects: Project[] = [
         items: [
           "A product vision and roadmap (MVP → MMP → MLP) aligned to user needs and a monetisation strategy.",
           "A clickable prototype, designed and tested, with the qualitative and quantitative feedback analysed.",
+          "An evaluation of AI-enabled coaching as a scalable, human-centred solution.",
           "A business model, pricing strategy and go-to-market plan with proposed success metrics — targets, not achieved results.",
         ],
       },
@@ -279,7 +314,7 @@ export const education = [
     title: "Postgraduate Certificate, Integrated Artificial Intelligence",
     place: "Southern Alberta Institute of Technology (SAIT)",
     meta: "Completed Aug 2026",
-    body: "Machine learning, applied AI systems, data science and responsible AI.",
+    body: "Machine learning, applied AI systems, data science and responsible AI. 4.0 GPA.",
   },
   {
     title: "Postgraduate Certificate, Product Management",
@@ -336,26 +371,45 @@ export const skills = [
       "Agile Methodologies",
       "Requirements Gathering",
       "Strategic Analysis",
+      "Product Discovery",
+      "Backlog Management",
+      "User Stories",
+      "Acceptance Testing",
+      "Stakeholder Management",
+      "Client Relations",
+      "Project Management",
     ],
   },
   {
-    title: "Technical",
+    title: "AI and data",
+    items: [
+      "Machine Learning",
+      "Retrieval-Augmented Generation (RAG)",
+      "Large Language Models (LLMs)",
+      "Prompt Engineering",
+      "Responsible AI",
+      "AI for Product Development",
+      "Statistics",
+      "Data Analytics",
+    ],
+  },
+  {
+    title: "Tools",
     items: [
       "Python",
-      "Machine Learning",
       "scikit-learn",
       "SHAP",
       "Pandas",
       "NumPy",
       "R",
-      "Statistics",
-      "Data Analytics",
-      "Prompt Engineering",
-      "React.js",
+      "Tableau",
       "TypeScript",
+      "React.js",
+      "Next.js",
+      "FastAPI",
       "Flask",
       "Azure",
-      "Tableau",
+      "GitHub",
       "Jira",
     ],
   },
@@ -363,7 +417,7 @@ export const skills = [
 export const volunteering = [
   {
     title: "Volunteer, SAITSA",
-    meta: "Jul 2025 – Jun 2026",
+    meta: "Jul 2025 – Aug 2026",
   },
   {
     title: "Event Volunteer, YYC Data Society",
@@ -373,5 +427,10 @@ export const volunteering = [
     title: "Art Club Head, H. L. College of Commerce",
     meta: "Jun 2023 – Apr 2024",
   },
+  {
+    title: "Art Club Member, H. L. College of Commerce",
+    meta: "Aug 2021 – May 2023",
+  },
 ];
+export const languages = ["English", "Gujarati", "Hindi"];
 export const drawings: { src: string; alt: string }[] = [];

@@ -3,6 +3,7 @@ import {
   certifications,
   education,
   experience,
+  languages,
   links,
   projects,
   projectsIntro,
@@ -471,6 +472,12 @@ export default function SketchbookPage() {
                   Volunteering
                 </h3>
                 <PlainList items={volunteering} />
+                <h4 className="sb-skills-title sb-languages">Languages</h4>
+                <ul className="sb-chips">
+                  {languages.map((language) => (
+                    <li key={language}>{language}</li>
+                  ))}
+                </ul>
               </section>
             </div>
           </Section>
