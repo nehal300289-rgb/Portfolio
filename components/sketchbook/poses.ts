@@ -6,9 +6,9 @@ import avatarSketchSeated from "@/public/sketchbook/avatar-sketch-seated.png";
 import avatarPostcard from "@/public/sketchbook/avatar-postcard.png";
 
 export type PoseId =
-  "wave" | "point" | "think" | "sketch" | "postcard" | "walk";
+  "wave" | "point" | "think" | "sketch" | "postcard";
 export type SectionId =
-  "welcome" | "projects" | "process" | "about" | "contact";
+  "welcome" | "experience" | "projects" | "process" | "about" | "contact";
 
 export type Pose = {
   src: StaticImageData;
@@ -18,7 +18,6 @@ export type Pose = {
   facing: "front" | "left" | "right";
   reach: { left: number; right: number };
   figure: number;
-  frames?: StaticImageData[];
 };
 
 export const CANVAS = {
@@ -54,9 +53,7 @@ export function canvasPose(
     figure: figurePx / CANVAS.standingHeight,
   };
 }
-export const POSES: Record<Exclude<PoseId, "walk">, Pose> & {
-  walk: Pose | null;
-} = {
+export const POSES: Record<PoseId, Pose> = {
   // The approved illustration. Fallback for everything below.
   wave: {
     src: avatarWave,
@@ -95,31 +92,25 @@ export const POSES: Record<Exclude<PoseId, "walk">, Pose> & {
     left: 307,
     right: 253,
   }),
-  // DEFERRED — avatar-walk-01.png … avatar-walk-08.png, only after the four
-  // static poses above are integrated and reviewed.
-  walk: null,
 };
 export const SECTION_POSE: Record<SectionId, PoseId> = {
   welcome: "wave",
+  experience: "wave",
   projects: "point",
   process: "think",
   about: "sketch",
   contact: "postcard",
 };
 export const STRIDE_PX = 96;
-export const FALLBACK_POSE: Exclude<PoseId, "walk"> = "wave";
+export const FALLBACK_POSE: PoseId = "wave";
 export function resolvePoseId(id: PoseId) {
   return POSES[id] ? id : FALLBACK_POSE;
 }
-export const AVAILABLE_POSES = (Object.keys(POSES) as PoseId[]).filter(
-  (id) => POSES[id],
-);
-export const PENDING_POSES = (Object.keys(POSES) as PoseId[]).filter(
-  (id) => !POSES[id],
-);
+export const AVAILABLE_POSES = Object.keys(POSES) as PoseId[];
+/** Her largest drawn height (on the welcome page), used to pick image sizes. */
 export const AVATAR_H = {
-  wide: 136,
-  narrow: 108,
+  wide: 230,
+  narrow: 190,
 };
 export function poseSizes(pose: Pose) {
   const w = (h: number) =>

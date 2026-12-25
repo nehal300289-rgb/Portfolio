@@ -1,12 +1,9 @@
 import { Fragment, type ReactNode } from "react";
-import Image from "next/image";
 import {
   certifications,
   education,
   experience,
   links,
-  navItems,
-  processSteps,
   projects,
   projectsIntro,
   skills,
@@ -28,8 +25,9 @@ import {
 import IdeaSketch from "@/components/sketchbook/IdeaSketch";
 import PostcardFlip from "@/components/sketchbook/PostcardFlip";
 import SketchbookStage from "@/components/sketchbook/SketchbookStage";
-import { POSES, poseSizes } from "@/components/sketchbook/poses";
-import { TourButton } from "@/components/sketchbook/tour";
+import LivingAvatar from "@/components/sketchbook/LivingAvatar";
+import MotionToggle from "@/components/sketchbook/MotionToggle";
+import NavLinks from "@/components/sketchbook/NavLinks";
 
 // Rebuilt on 24 Dec 2026 from the last rendered page (20 Nov 2026).
 
@@ -66,7 +64,7 @@ function Section({
   id: string;
   label: string;
   title: string;
-  lede: string;
+  lede?: string;
   doodles?: ReactNode;
   children: ReactNode;
 }) {
@@ -99,7 +97,7 @@ function Section({
           <h2 className="sb-h2" id={`${id}-title`}>
             {title}
           </h2>
-          <p className="sb-lede">{lede}</p>
+          {lede && <p className="sb-lede">{lede}</p>}
         </header>
         {children}
       </div>
@@ -253,13 +251,7 @@ export default function SketchbookPage() {
           >
             Nehal <span>Gadhavi</span>
           </a>
-          <ul className="sb-nav-links">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
+          <NavLinks />
         </nav>
       </header>
 
@@ -290,7 +282,6 @@ export default function SketchbookPage() {
                 <a className="sb-btn sb-btn-primary" href="#projects">
                   View my work
                 </a>
-                <TourButton />
                 <a className="sb-btn" href="#contact">
                   Say hello
                 </a>
@@ -298,20 +289,21 @@ export default function SketchbookPage() {
             </div>
             <div className="sb-scene">
               <WelcomeScene />
-              {/* Stands in for the moving avatar when JavaScript is off. */}
-              <Image
-                className="sb-static-avatar"
-                src={POSES.wave.src}
-                alt="Illustration of Nehal waving, wearing a maroon sweater and holding a sketchbook"
-                sizes={poseSizes(POSES.wave)}
-                loading="eager"
-              />
+              {/* Narrow screens, and wide ones until the moving guide is ready. */}
+              <span className="sb-static-avatar">
+                <LivingAvatar
+                  pose="wave"
+                  poses={["wave"]}
+                  alt="Illustration of Nehal waving, wearing a maroon sweater and holding a sketchbook"
+                />
+              </span>
               <span
                 className="sb-waypoint sb-perch-welcome"
                 data-waypoint
                 data-perch
                 data-section="welcome"
               />
+              <MotionToggle />
             </div>
           </section>
 
@@ -324,10 +316,34 @@ export default function SketchbookPage() {
             <span className="sb-waypoint sb-band-hold" data-waypoint />
             <span className="sb-waypoint sb-band-out" data-waypoint />
             <div className="sb-band-sign">
-              <Signpost label="Projects" />
+              <Signpost label="Experience" />
             </div>
-            <p className="sb-hand sb-band-note">this way to the workshop</p>
+            <p className="sb-hand sb-band-note">first, what I do now</p>
           </div>
+
+          <Section
+            id="experience"
+            label="Experience"
+            title="What I do now"
+          >
+          <div className="sb-backed">
+            <GlassBackdrop variant="shore" />
+            <article
+              className="sb-panel sb-glass"
+              aria-labelledby="experience-role"
+            >
+              <h3 className="sb-h3" id="experience-role">
+                {experience.role}
+              </h3>
+              <Meta parts={experience.meta} />
+              {experience.body.map((text) => (
+                <p className="sb-summary" key={text}>
+                  {text}
+                </p>
+              ))}
+            </article>
+          </div>
+          </Section>
 
           <Section
             id="projects"
@@ -374,22 +390,6 @@ export default function SketchbookPage() {
             title="Ideas & process"
             lede="How I like to approach a product problem. It is a way of working rather than a checklist — not every project needs every step."
           >
-            <div className="sb-backed">
-              <GlassBackdrop variant="garden" />
-              <ol className="sb-steps sb-panel sb-glass">
-                {processSteps.map((step, i) => (
-                  <li className="sb-step" key={step.title}>
-                    <span className="sb-step-num" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h3 className="sb-step-title">{step.title}</h3>
-                      <p>{step.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
             <IdeaSketch />
           </Section>
 
@@ -402,7 +402,7 @@ export default function SketchbookPage() {
             <nav className="sb-onpage" aria-label="On this page">
               <p className="sb-onpage-label">On this page</p>
               <ul>
-                {["Experience", "Education", "Skills", "Volunteering"].map(
+                {["Education", "Skills", "Volunteering"].map(
                   (name) => (
                     <li key={name}>
                       <a href={`#${name.toLowerCase()}`}>{name}</a>
@@ -411,34 +411,6 @@ export default function SketchbookPage() {
                 )}
               </ul>
             </nav>
-
-            <section
-              className="sb-sub"
-              id="experience"
-              aria-labelledby="experience-title"
-            >
-              <h3 className="sb-block-title" id="experience-title">
-                Experience
-              </h3>
-              <div className="sb-backed">
-                <GlassBackdrop variant="shore" />
-                <article
-                  className="sb-panel sb-glass"
-                  aria-labelledby="experience-role"
-                >
-                  <p className="sb-kind">Professional experience</p>
-                  <h4 className="sb-h3" id="experience-role">
-                    {experience.role}
-                  </h4>
-                  <Meta parts={experience.meta} />
-                  {experience.body.map((text) => (
-                    <p className="sb-summary" key={text}>
-                      {text}
-                    </p>
-                  ))}
-                </article>
-              </div>
-            </section>
 
             <section
               className="sb-sub"

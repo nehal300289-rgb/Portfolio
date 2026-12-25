@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { links } from "@/data/sketchbook";
 import { StampDoodle } from "@/components/sketchbook/illustrations";
-import { useMounted } from "@/components/sketchbook/tour";
+import { useMounted } from "@/components/sketchbook/store";
 
 export default function PostcardFlip() {
   const mounted = useMounted();
@@ -67,26 +66,10 @@ export default function PostcardFlip() {
             hello from Nehal —
           </p>
           <p className="sb-card-text">
-            Thanks for wandering through my sketchbook. If something here
-            sparked an idea or a question, I’d love to hear about it.
+            Away from work I sketch, paint and watch anime, and I once led my
+            college art club. That is why this portfolio looks the way it does.
           </p>
-          <a
-            className="sb-btn sb-btn-primary"
-            href={links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Say hello on LinkedIn
-            <span className="sb-visually-hidden">
-              {" (opens in a new tab)"}
-            </span>
-          </a>
-          <p className="sb-card-email">
-            Prefer email?{" "}
-            <a className="sb-link" href={`mailto:${links.email}`}>
-              {links.email}
-            </a>
-          </p>
+          <p className="sb-card-text">Thank you for turning the pages.</p>
           <button
             type="button"
             className="sb-mini sb-card-close"

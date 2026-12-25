@@ -45,6 +45,8 @@ export function SketchDefs() {
 function Sparkle({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
     <path
+      className="sb-m-sparkle"
+      style={{ animationDelay: `${-((x * 7) % 5)}s` }}
       transform={`translate(${x} ${y}) scale(${s})`}
       d="M0 -9 Q1.2 -1.2 9 0 Q1.2 1.2 0 9 Q-1.2 1.2 -9 0 Q-1.2 -1.2 0 -9Z"
       fill="none"
@@ -66,7 +68,7 @@ function Flower({
   color: string;
 }) {
   return (
-    <g>
+    <g className="sb-m-grass" style={{ animationDelay: `${-(x % 4)}s` }}>
       <path
         d={`M${x} ${y} q-3 ${-h / 2} 1 ${-h}`}
         stroke="var(--sb-teal)"
@@ -82,6 +84,8 @@ function Flower({
 function Tuft({ x, y }: { x: number; y: number }) {
   return (
     <path
+      className="sb-m-grass"
+      style={{ animationDelay: `${-(x % 4)}s` }}
       d={`M${x - 6} ${y} q1 -8 -2 -12 M${x} ${y} q0 -10 1 -15 M${x + 6} ${y} q0 -7 4 -11`}
       stroke="var(--sb-teal)"
       strokeWidth="1.4"
@@ -112,7 +116,7 @@ export function WelcomeScene() {
         strokeLinecap="round"
         style={wobble}
       />
-      <g style={wobble}>
+      <g className="sb-m-tree" style={wobble}>
         <path
           d="M94 238 C95 222 93 208 95 192"
           stroke={INK}
@@ -137,7 +141,7 @@ export function WelcomeScene() {
           opacity="0.6"
         />
       </g>
-      <g style={wobble}>
+      <g className="sb-m-bush" style={wobble}>
         <path
           d="M362 246 C352 240 356 224 368 226 C370 214 388 212 392 224 C404 222 410 238 400 246Z"
           fill="var(--sb-teal)"
@@ -159,6 +163,11 @@ export function WelcomeScene() {
         strokeLinecap="round"
         style={wobble}
       />
+      <g className="sb-m-leaves" fill="var(--sb-teal)" fillOpacity="0.7">
+        <path d="M112 178 q5 -5 9 0 q-4 5 -9 0Z" />
+        <path d="M84 184 q5 -5 9 0 q-4 5 -9 0Z" />
+        <path d="M120 164 q4 -4 8 0 q-4 4 -8 0Z" />
+      </g>
       <Tuft x={182} y={300} />
       <Tuft x={330} y={316} />
       <Tuft x={30} y={316} />
@@ -214,11 +223,11 @@ export function SkySketch() {
         strokeWidth="1.4"
         strokeLinejoin="round"
       >
-        <path d="M120 58 C112 46 128 34 142 42 C146 28 172 26 178 42 C192 38 202 52 192 60 Z" />
-        <path d="M880 52 C872 42 886 30 900 38 C906 24 930 24 936 38 C950 34 958 48 948 54 Z" />
-        <path d="M1300 62 C1294 52 1306 42 1318 48 C1322 36 1342 36 1346 48 C1358 46 1364 58 1356 64 Z" />
+        <path className="sb-m-cloud sb-m-cloud-a" d="M120 58 C112 46 128 34 142 42 C146 28 172 26 178 42 C192 38 202 52 192 60 Z" />
+        <path className="sb-m-cloud sb-m-cloud-b" d="M880 52 C872 42 886 30 900 38 C906 24 930 24 936 38 C950 34 958 48 948 54 Z" />
+        <path className="sb-m-cloud sb-m-cloud-c" d="M1300 62 C1294 52 1306 42 1318 48 C1322 36 1342 36 1346 48 C1358 46 1364 58 1356 64 Z" />
       </g>
-      <g style={wobble}>
+      <g className="sb-m-kite" style={wobble}>
         <path
           d="M670 18 L694 40 L672 66 L648 42 Z"
           fill="var(--sb-teal)"
@@ -246,13 +255,19 @@ export function SkySketch() {
       <Sparkle x={1040} y={46} s={0.9} />
       <Sparkle x={460} y={64} s={0.6} />
       <Sparkle x={1100} y={18} s={0.6} />
-      <path
-        d="M990 30 q6 -6 12 0 q6 -6 12 0 M760 66 q5 -5 10 0 q5 -5 10 0"
+      <g
         fill="none"
         stroke={INK}
         strokeWidth="1.3"
         strokeLinecap="round"
-      />
+      >
+        <g className="sb-m-bird">
+          <path d="M990 30 q6 -6 12 0 q6 -6 12 0" />
+        </g>
+        <g className="sb-m-bird sb-m-bird-b">
+          <path d="M760 66 q5 -5 10 0 q5 -5 10 0" />
+        </g>
+      </g>
     </svg>
   );
 }
@@ -310,7 +325,7 @@ export function PaperPlane() {
         strokeLinecap="round"
         opacity="0.75"
       />
-      <g style={wobble}>
+      <g className="sb-m-plane" style={wobble}>
         <path
           d="M158 40 L212 12 L190 62 L178 46Z"
           fill="var(--sb-paper-card)"

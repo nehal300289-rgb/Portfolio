@@ -20,6 +20,10 @@ export const links = {
 };
 export const navItems = [
   {
+    href: "#experience",
+    label: "Experience",
+  },
+  {
     href: "#projects",
     label: "Projects",
   },
@@ -112,8 +116,17 @@ export const projects: Project[] = [
         ],
       },
     ],
-    tools: ["Jira"],
-    toolsLabel: "Tools",
+    // From PROFILE.md: what the team used on this project.
+    tools: [
+      "User research",
+      "Market sizing",
+      "Jobs To Be Done",
+      "Opportunity scoring",
+      "Prototyping",
+      "Go-to-market",
+      "Jira",
+    ],
+    toolsLabel: "Team methods and tools",
     surface: "glass",
   },
   {

@@ -2,29 +2,21 @@
 // @ts-nocheck -- recovered 24 Dec 2026 without its type annotations; add them back over time.
 "use client";
 
-import Image from "next/image";
 import {
   useRef,
   useState,
   useEffect,
   useLayoutEffect,
   useCallback,
-  useMemo,
 } from "react";
 import {
   SECTION_POSE,
-  STRIDE_PX,
   resolvePoseId,
   POSES,
   AVAILABLE_POSES,
-  poseSizes,
 } from "@/components/sketchbook/poses";
-import {
-  stopOf,
-  TOUR_STOPS,
-  TourContext,
-  TourPanel,
-} from "@/components/sketchbook/tour";
+import LivingAvatar from "@/components/sketchbook/LivingAvatar";
+import { sectionStore } from "@/components/sketchbook/store";
 
 /**
  * The stage wraps the page content and owns two layers:
@@ -35,7 +27,7 @@ import {
  *
  * Scrolling stays native — this only *reads* the scroll position.
  *
- * ONE RULE FOR EVERY SECTION (welcome, projects, process, about, contact)
+ * ONE RULE FOR EVERY SECTION (welcome, experience, projects, process, about, contact)
  *
  *  - Active section: the last section whose top has passed the activation
  *    line (in perch mode: her spot in it, see pickSection). A change only counts once the
@@ -45,13 +37,11 @@ import {
  *  - Arrival: the previous pose retires (a short fade) and the guide reappears
  *    in the new section in that section's pose with one subtle entrance.
  *    Under reduced motion the swap is instant, with no animation.
- *  - While a link or the tour is scrolling the page (in-page anchors, Back /
- *    Next), she stays retired and arrives once, at the destination, so the
- *    sections passed on the way don't each flash an entrance. The hold ends
- *    when the scroll ends (scrollend, or no scroll events for QUIET_MS) — if
- *    the visitor takes over mid-scroll, it simply ends when they stop.
- *  - The tour's current stop is this same active section, so the stop, its
- *    message and her pose can never disagree.
+ *  - While a link is scrolling the page, she stays retired and arrives once,
+ *    at the destination, so the sections passed on the way don't each flash
+ *    an entrance. The hold ends when the scroll ends (scrollend, or no scroll
+ *    events for QUIET_MS); if the visitor takes over mid-scroll, it simply
+ *    ends when they stop.
  *
  * Where she stands — three modes:
  *  - "travel" (wide screens): on the trail, with her feet at
@@ -65,8 +55,7 @@ import {
  *  - "pocket" (narrow screens, < 1024 px or short): a compact guide in the
  *    bottom-right corner of the screen, so the content gets the full width
  *    (no slot beside headings). Tap her for a short note; the note can be
- *    closed and she can be tucked away entirely. During the tour she stands
- *    in the tour bar's corner, so the bar reads as her speech. On the
+ *    closed and she can be tucked away entirely. On the
  *    welcome page she is the figure in the scene, so only one Nehal shows.
  *
  * Waypoint attributes:
@@ -77,11 +66,13 @@ import {
  */ /** One short, optional comment per section. Shown when she is clicked. */ const COMMENTS =
   {
     welcome:
-      "Hi, I'm Nehal — the pocket-sized edition. Press “Explore with me” for a short tour, or scroll on and I'll follow along.",
+      "Hi, I'm Nehal — the pocket-sized edition. Scroll on and I'll walk with you.",
+    experience:
+      "This is what I do now. The projects further down show how I got here.",
     projects:
       "These come from my studies. Open “Behind the scenes” on a card for the details.",
     process:
-      "This is how I like to begin: with the workflow, not the tool. The idea sketch below walks through it.",
+      "This is how I like to begin: with the workflow, not the tool. Pick a step to read about it.",
     about: "The longer story — work, study, and the sketching in between.",
     contact: "Postcards welcome. I'd love to hear from you.",
   };
@@ -92,6 +83,8 @@ const ACTIVE_LINE = 0.5; // travel / pocket: a section is active once its top pa
 const PERCH_LINE = 0.78; // perch mode: …once her spot in it passes this line
 const HYSTERESIS = 48; // px a boundary must be past the line before it counts
 const DWELL = 140; // ms a new section must stay active before she moves
+/** she sits back down once she has stood still this long */
+const SIT_MS = 320;
 const RETIRE_MS = 200; // keep in step with the .sb-guide-body fade-out
 const QUIET_MS = 220; // a page-driven scroll has ended once it has been quiet this long
 const START_MS = 160; // …or if it never started
@@ -135,11 +128,6 @@ function poseStyle(pose) {
     bottom: `calc(var(--sb-guide-pad) + ${h} * ${pose.anchorY - 1})`,
   };
 }
-/** Scroll that respects reduced motion. */
-const scrollBehavior = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? "auto"
-    : "smooth";
 const readFlag = (key) => {
   try {
     return sessionStorage.getItem(key) === "1";
@@ -159,7 +147,6 @@ export default function SketchbookStage({ children }) {
   const bodyRef = useRef(null);
   const pathRef = useRef(null);
   const welcomeDoneRef = useRef(false);
-  const controlRef = useRef(null);
   /** set when the guide has retired and should make its entrance on the next render */
   const enterRef = useRef(false);
   const [ready, setReady] = useState(false);
@@ -169,77 +156,37 @@ export default function SketchbookStage({ children }) {
     section: "welcome",
     side: "top",
   });
-  /** the active section (updates as soon as it is decided; drives the tour) */
-  const [decided, setDecided] = useState("welcome");
+  /** walking along the trail (she gets up from the seated pose for it) */
+  const [moving, setMoving] = useState(false);
+  /** read by the avatar every frame: is she walking, and how far */
+  const motionRef = useRef({ walking: false, distance: 0, hop: 0 });
   const [open, setOpen] = useState(false);
   const [tucked, setTucked] = useState(false);
-  /** target: a stop the page is scrolling to (Back / Next / a link), until the scroll ends */
-  const [tour, setTour] = useState({
-    on: false,
-    target: null,
-  });
-  const panelRef = useRef(null);
-  /** a stop to scroll to once the panel has rendered */
-  const pendingRef = useRef(null);
-  const tourOnRef = useRef(false);
-  const bridgeRef = useRef({
-    decided: () => {},
-    settled: () => {},
-    linkTo: () => {},
-    mode: () => {},
-  });
-  // (only stable state setters and refs inside, so it is set up once)
-  useEffect(() => {
-    bridgeRef.current = {
-      decided: setDecided,
-      settled: (id) => {
-        // one batch: the target clears and the real section takes over together
-        setDecided(id);
-        setTour((t) =>
-          t.target === null
-            ? t
-            : {
-                ...t,
-                target: null,
-              },
-        );
-      },
-      linkTo: (id) => {
-        if (!tourOnRef.current || id === null) return;
-        setTour((t) => ({
-          ...t,
-          target: stopOf(id),
-        }));
-      },
-      mode: setMode,
-    };
-  }, []);
   useEffect(() => {
     const stage = stageRef.current;
     const guide = guideRef.current;
     const body = bodyRef.current;
     const path = pathRef.current;
     if (!stage || !guide || !body || !path) return;
-    const bridge = () => bridgeRef.current;
     const wide = window.matchMedia(
       "(min-width: 1024px) and (min-height: 560px)",
     );
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const walkFrames = guide.querySelectorAll(".sb-walk-frame");
+    const motion = motionRef.current;
     let points = [];
     let perches = [];
     let stageTop = 0;
     let mode = "travel";
     let frame = 0;
     let curY = null; // travel mode: current height on the trail
-    let walked = 0; // travel mode: trail distance covered, drives the walk cycle
+    let sitTimer = 0;
     let active = null; // the section whose pose is shown
     let pending = null; // a new section waiting out DWELL
     let arriving = null; // the section she is on her way to
     let dwellTimer = 0;
     let retireTimer = 0;
     let retired = false; // faded out, between two sections
-    let holding = false; // a link or tour button is scrolling the page
+    let holding = false; // a link is scrolling the page
     let current = "";
     const moveTo = (x, y) => {
       guide.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
@@ -265,38 +212,25 @@ export default function SketchbookStage({ children }) {
       if (changed) enterRef.current = true;
       else body.dataset.phase = "in";
     };
-    // Walking frames (when the artwork exists) advance with distance covered.
+    /** Her steps follow the distance she covers. */
     const stride = (moving, delta) => {
-      if (!walkFrames.length) return;
-      if (!moving) {
-        delete guide.dataset.walking;
-        return;
-      }
-      walked += Math.abs(delta);
-      const index =
-        Math.floor((walked / STRIDE_PX) * walkFrames.length) %
-        walkFrames.length;
-      guide.dataset.walking = "";
-      walkFrames.forEach((el, i) => el.toggleAttribute("data-on", i === index));
+      motion.walking = moving;
+      motion.distance += Math.abs(delta);
+      window.clearTimeout(sitTimer);
+      if (moving) setMoving(true);
+      else sitTimer = window.setTimeout(() => setMoving(false), SIT_MS);
     };
-    /** Top of the tour panel in the viewport, if it is open. */
-    const panelTop = () =>
-      stage.querySelector(".sb-tour-panel")?.getBoundingClientRect().top ??
-      Infinity;
     /**
      * The section that should be active now, with hysteresis. Each section
-     * has a marker that must pass an activation line (kept above the tour
-     * panel when it lies over the content):
+     * has a marker that must pass an activation line:
      *  - travel / pocket: the section's top, at ACTIVE_LINE;
      *  - perch: her own spot in that section, at PERCH_LINE, so she always
      *    arrives where she can be seen.
      */
     const pickSection = () => {
       const perchMode = mode === "perch";
-      const line = Math.min(
-        window.innerHeight * (perchMode ? PERCH_LINE : ACTIVE_LINE),
-        panelTop() - 8,
-      );
+      const line =
+        window.innerHeight * (perchMode ? PERCH_LINE : ACTIVE_LINE);
       const atBottom =
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 2;
@@ -350,21 +284,18 @@ export default function SketchbookStage({ children }) {
         last: points[end],
       };
     };
-    /** Travel mode focus line, kept above the tour panel when it is open. */
-    const focusLine = () =>
-      Math.min(window.innerHeight * FOCUS, panelTop() - 20);
     const placeTravel = (id) => {
       const { first, last } = segment(id);
       const target = Math.min(
         last.y,
-        Math.max(first.y, window.scrollY + focusLine() - stageTop),
+        Math.max(first.y, window.scrollY + window.innerHeight * FOCUS - stageTop),
       );
       const before = curY;
       // Ease towards the target so she glides instead of snapping; after an
       // arrival (curY reset to null) she starts exactly in place. Under
       // reduced motion she is simply pinned at the line, like position: sticky.
       curY =
-        curY === null || still.matches ? target : curY + (target - curY) * 0.14;
+        curY === null || still.matches ? target : curY + (target - curY) * 0.1;
       const moving = Math.abs(target - curY) >= 0.5;
       if (moving) frame = requestAnimationFrame(update);
       else curY = target;
@@ -391,7 +322,7 @@ export default function SketchbookStage({ children }) {
     const arrive = (next, alreadyOut = false) => {
       window.clearTimeout(retireTimer);
       arriving = next;
-      bridge().decided(next);
+      sectionStore.set(next);
       const land = () => {
         arriving = null;
         active = next;
@@ -473,7 +404,7 @@ export default function SketchbookStage({ children }) {
       if (nextMode !== mode) {
         mode = nextMode;
         current = ""; // the note side changes with the mode
-        bridge().mode(mode);
+        setMode(mode);
       }
       stage.dataset.guideMode = mode;
       if (mode === "pocket") guide.style.transform = "";
@@ -488,7 +419,7 @@ export default function SketchbookStage({ children }) {
       if (active === null) {
         // First placement: no entrance, she simply takes over from the static figure.
         active = pickSection();
-        bridge().decided(active);
+        sectionStore.set(active);
         announce(active, place());
         body.dataset.phase = "in";
       } else {
@@ -508,7 +439,7 @@ export default function SketchbookStage({ children }) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    /* A scroll the page itself makes (link or tour button): she retires for
+    /* A scroll the page itself makes (a link): she retires for
     the journey and arrives once, at the destination. The visitor stays in
     control: any scrolling of theirs simply extends the journey until the
     page has been quiet for QUIET_MS. */
@@ -529,7 +460,6 @@ export default function SketchbookStage({ children }) {
       if (!holding) return;
       holding = false;
       const pick = pickSection();
-      bridge().settled(pick);
       if (pick !== active) arrive(pick, retired);
       else if (retired) {
         curY = null;
@@ -537,32 +467,26 @@ export default function SketchbookStage({ children }) {
         enter(false);
       } else place();
     }
-    const control = {
-      hold() {
-        holding = true;
-        pending = null;
-        window.clearTimeout(dwellTimer);
-        window.clearTimeout(retireTimer);
-        arriving = null;
-        if (!still.matches) retire();
-        window.removeEventListener("scrollend", settle);
-        window.addEventListener("scrollend", settle);
-        window.removeEventListener("scroll", onHoldScroll);
-        window.addEventListener("scroll", onHoldScroll, {
-          passive: true,
-        });
-        window.clearTimeout(quietTimer);
-        quietTimer = window.setTimeout(settle, START_MS); // nothing scrolls: already there
-        window.clearTimeout(maxTimer);
-        maxTimer = window.setTimeout(settle, HOLD_MAX_MS);
-      },
-      refresh() {
-        if (!frame) frame = requestAnimationFrame(update);
-      },
+    const hold = () => {
+      holding = true;
+      pending = null;
+      window.clearTimeout(dwellTimer);
+      window.clearTimeout(retireTimer);
+      arriving = null;
+      if (!still.matches) retire();
+      window.removeEventListener("scrollend", settle);
+      window.addEventListener("scrollend", settle);
+      window.removeEventListener("scroll", onHoldScroll);
+      window.addEventListener("scroll", onHoldScroll, {
+        passive: true,
+      });
+      window.clearTimeout(quietTimer);
+      quietTimer = window.setTimeout(settle, START_MS); // nothing scrolls: already there
+      window.clearTimeout(maxTimer);
+      maxTimer = window.setTimeout(settle, HOLD_MAX_MS);
     };
-    controlRef.current = control;
     // In-page links (nav, shortcuts, "View my work"…): hold her for the
-    // scroll. A running tour keeps going and follows to the destination.
+    // scroll.
     const onClick = (e) => {
       const a = e.target?.closest?.("a[href^='#']");
       if (
@@ -578,9 +502,7 @@ export default function SketchbookStage({ children }) {
       const id = decodeURIComponent(a.getAttribute("href").slice(1));
       const target = id ? document.getElementById(id) : null;
       if (!target) return;
-      const section = target.closest(".sb-section, .sb-welcome")?.id;
-      bridge().linkTo(section ?? null);
-      control.hold();
+      hold();
     };
     measure();
     const resizeObserver = new ResizeObserver(measure);
@@ -595,6 +517,7 @@ export default function SketchbookStage({ children }) {
     still.addEventListener("change", measure);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(sitTimer);
       window.clearTimeout(dwellTimer);
       window.clearTimeout(retireTimer);
       window.clearTimeout(quietTimer);
@@ -607,7 +530,6 @@ export default function SketchbookStage({ children }) {
       document.removeEventListener("click", onClick);
       wide.removeEventListener("change", measure);
       still.removeEventListener("change", measure);
-      controlRef.current = null;
     };
   }, []);
   // Her entrance, once React has drawn the new section's pose (still hidden).
@@ -646,114 +568,23 @@ export default function SketchbookStage({ children }) {
     setOpen(false);
     writeFlag(TUCKED_KEY, on);
   }, []);
-  /* ── Tour ─────────────────────────────────────────────────── */
-  const tourOn = tour.on;
-  /** the stop shown: where the page is heading, else where the visitor is */
-  const stop = tour.target ?? stopOf(decided);
-  /** Scroll a stop's heading to just below the sticky nav (scroll-margin-top). */
-  const goTo = useCallback((target) => {
-    const el =
-      target < 0
-        ? document.getElementById("welcome")
-        : (document.querySelector(
-            `#${TOUR_STOPS[target].id} .sb-section-head`,
-          ) ?? document.getElementById(TOUR_STOPS[target].id));
-    if (!el) return;
-    controlRef.current?.hold();
-    if (target < 0)
-      window.scrollTo({
-        top: 0,
-        behavior: scrollBehavior(),
-      });
-    else
-      el.scrollIntoView({
-        behavior: scrollBehavior(),
-        block: "start",
-      });
-  }, []);
-  /** Show a stop: render the panel first, then scroll (see the effect below). */
-  const visit = useCallback((target) => {
-    setOpen(false);
-    welcomeDoneRef.current = true;
-    pendingRef.current = target;
-    setTour({
-      on: true,
-      target,
-    });
-  }, []);
-  const startTour = useCallback(() => visit(0), [visit]);
-  const nextStop = useCallback(
-    () => visit(Math.min(stop + 1, TOUR_STOPS.length - 1)),
-    [visit, stop],
-  );
-  const prevStop = useCallback(
-    () => visit(Math.max(stop - 1, 0)),
-    [visit, stop],
-  );
-  /** End where the visitor is: no scroll. Keyboard focus moves to the current heading. */
-  const exitTour = useCallback(() => {
-    if (panelRef.current?.contains(document.activeElement)) {
-      const heading =
-        document.getElementById(`${decided}-title`) ??
-        document.querySelector(`#${decided} h1, #${decided} h2`);
-      if (heading) {
-        heading.setAttribute("tabindex", "-1");
-        heading.focus({
-          preventScroll: true,
-        });
-      }
-    }
-    pendingRef.current = null;
-    setTour({
-      on: false,
-      target: null,
-    });
-  }, [decided]);
   useEffect(() => {
-    tourOnRef.current = tourOn;
-  }, [tourOn]);
-  // Once the panel is up (so the page's bottom clearance is in place),
-  // scroll to the stop. Starting the tour moves keyboard focus to the panel;
-  // Back / Next keep it on the button that was pressed.
-  useEffect(() => {
-    controlRef.current?.refresh();
-    const target = pendingRef.current;
-    if (target === null) return;
-    pendingRef.current = null;
-    goTo(target);
-    if (!panelRef.current?.contains(document.activeElement))
-      panelRef.current?.focus({
-        preventScroll: true,
-      });
-  }, [tour, goTo]);
-  useEffect(() => {
-    if (!open && !tourOn) return;
+    if (!open) return;
     const onKey = (e) => {
-      if (e.key !== "Escape") return;
-      if (tourOn) exitTour();
-      else close();
+      if (e.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, close, tourOn, exitTour]);
-  const tourApi = useMemo(
-    () => ({
-      ready,
-      on: tourOn,
-      start: startTour,
-    }),
-    [ready, tourOn, startTour],
-  );
+  }, [open, close]);
   const pocket = mode === "pocket";
-  const poseId = resolvePoseId(SECTION_POSE[place.section]);
-  const showBubble = ready && open && !tourOn;
-  const walk = POSES.walk;
+  const restPose = resolvePoseId(SECTION_POSE[place.section]);
+  // Seated in About: she stands up to walk and sits down again.
+  const poseId = restPose === "sketch" && moving ? "think" : restPose;
+  const showBubble = ready && open;
   return (
-    <TourContext.Provider value={tourApi}>
       <div
         className="sb-stage"
         ref={stageRef}
-        data-tour={tourOn ? "on" : "off"}
         data-section={place.section}
         data-tucked={(pocket && tucked) || undefined}
       >
@@ -776,52 +607,25 @@ export default function SketchbookStage({ children }) {
             <button
               type="button"
               className="sb-guide-btn"
-              aria-expanded={tourOn ? undefined : open}
-              aria-controls={tourOn ? undefined : "sb-guide-note"}
+              aria-expanded={open}
+              aria-controls="sb-guide-note"
               aria-label={
-                tourOn
-                  ? "Go to the tour controls"
-                  : open
-                    ? "Hide Nehal's note"
-                    : "Show a note from Nehal about this section"
+                open
+                  ? "Hide Nehal's note"
+                  : "Show a note from Nehal about this section"
               }
               onClick={() => {
-                if (tourOn) panelRef.current?.focus();
-                else if (open) close();
+                motionRef.current.hop = 1;
+                if (open) close();
                 else setOpen(true);
               }}
             >
-              {AVAILABLE_POSES.filter((id) => id !== "walk").map((id) => (
-                <Image
-                  key={id}
-                  className="sb-pose"
-                  data-active={id === poseId || undefined}
-                  src={POSES[id].src}
-                  alt=""
-                  style={poseStyle(POSES[id])}
-                  sizes={poseSizes(POSES[id])}
-                  loading="eager"
-                  draggable={false}
-                />
-              ))}
-              {walk?.frames?.map((src, i) => (
-                <Image
-                  key={i}
-                  className="sb-walk-frame"
-                  src={src}
-                  alt=""
-                  style={poseStyle({
-                    ...walk,
-                    src,
-                  })}
-                  sizes={poseSizes({
-                    ...walk,
-                    src,
-                  })}
-                  loading="eager"
-                  draggable={false}
-                />
-              ))}
+              <LivingAvatar
+                pose={poseId}
+                poses={AVAILABLE_POSES}
+                styleFor={poseStyle}
+                motion={motionRef}
+              />
             </button>
             <div id="sb-guide-note">
               {showBubble && (
@@ -875,16 +679,6 @@ export default function SketchbookStage({ children }) {
             <span className="sb-visually-hidden">Show Nehal, your guide</span>
           </button>
         )}
-        {ready && tourOn && (
-          <TourPanel
-            stop={stop}
-            panelRef={panelRef}
-            onBack={prevStop}
-            onNext={nextStop}
-            onExit={exitTour}
-          />
-        )}
       </div>
-    </TourContext.Provider>
   );
 }
