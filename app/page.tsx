@@ -292,6 +292,9 @@ export default function PortfolioPage() {
                 <a className="sb-btn" href="#contact">
                   Say hello
                 </a>
+                <a className="sb-btn" href={links.resume} download>
+                  Download resume
+                </a>
               </div>
             </div>
             <div className="sb-scene">
@@ -523,6 +526,11 @@ export default function PortfolioPage() {
                     >
                       GitHub
                       <NewTab />
+                    </a>
+                  </li>
+                  <li>
+                    <a className="sb-btn" href={links.resume} download>
+                      Download resume
                     </a>
                   </li>
                 </ul>

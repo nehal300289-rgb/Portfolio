@@ -19,6 +19,7 @@ export const links = {
   email: "nehal982003@gmail.com",
   linkedin: "https://www.linkedin.com/in/nehal-gadhavi/",
   github: "https://github.com/nehal300289-rgb",
+  resume: "/Nehal_Gadhavi_Resume.pdf",
 };
 export const navItems = [
   {
