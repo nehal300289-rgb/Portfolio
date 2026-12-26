@@ -540,7 +540,7 @@ export default function PortfolioPage() {
       </SketchbookStage>
 
       <footer className="sb-footer sb-wrap">
-        <span>Nehal Gadhavi · Calgary, Alberta</span>
+        <span>Nehal Gadhavi · Balzac, Alberta</span>
         <span>Product · AI · Data</span>
       </footer>
     </>

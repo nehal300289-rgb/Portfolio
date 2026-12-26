@@ -332,7 +332,7 @@ export const education = [
 export const certifications = [
   {
     title: "Prompt Engineering & Programming with OpenAI",
-    meta: "Columbia+ · Jul 2025",
+    meta: "Columbia+ · Two parts, Jul 2025 and Jul 2026",
   },
   {
     title: "Product Management",

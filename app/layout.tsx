@@ -21,7 +21,7 @@ const hand = Caveat({
 
 const title = "Nehal Gadhavi | Product, AI & Data";
 const description =
-  "Forward Deployed Product Manager in Calgary, bringing creative product thinking and practical AI together to solve everyday workflow problems.";
+  "Forward Deployed Product Manager in Balzac, Alberta, bringing creative product thinking and practical AI together to solve everyday workflow problems.";
 
 export const metadata: Metadata = {
   // Makes the share picture's address complete, as LinkedIn needs it.
